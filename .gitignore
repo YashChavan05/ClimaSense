@@ -1,0 +1,45 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node / Next.js
+node_modules/
+elnino-ui/node_modules/
+elnino-ui/.next/
+elnino-ui/.turbo/
+elnino-ui/dist/
+elnino-ui/build/
+elnino-ui/out/
+elnino-ui/.vercel/
+elnino-ui/.env
+elnino-ui/.env.local
+elnino-ui/.env.development
+elnino-ui/.env.production
+elnino-ui/.eslintcache
+elnino-ui/tsconfig.tsbuildinfo
+
+# Environment files
+.env
+.env.local
+.env.development
+.env.production
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+env/
+venv/
+.venv/
+
+# Visual Studio Code
+.vscode/
+
+# Git
+*.orig
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
