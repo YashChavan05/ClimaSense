@@ -6,7 +6,8 @@
 # =========================
 # STEP 0: Setup for Colab
 # =========================
-%matplotlib inline
+# %matplotlib inline
+
 
 import pandas as pd
 import numpy as np

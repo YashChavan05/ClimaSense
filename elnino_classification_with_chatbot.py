@@ -593,14 +593,28 @@ def run_ml_prediction(parsed_values):
 # ── STEP 18: GROQ-POWERED AI CHATBOT ──
 from groq import Groq
 
-# Initialize Groq Client from environment variables
-GROQ_KEY = os.getenv("GROQ_KEY")
+# Initialize Groq Client
+# Try loading env variables from .env file if GROQ_KEY is not already in environment
+if not os.environ.get("GROQ_KEY"):
+    try:
+        from dotenv import load_dotenv
+        load_dotenv()
+    except ImportError:
+        # Simple manual fallback parser for .env files
+        if os.path.exists('.env'):
+            with open('.env') as f:
+                for line in f:
+                    line = line.strip()
+                    if line and not line.startswith('#') and '=' in line:
+                        k, v = line.split('=', 1)
+                        os.environ[k.strip()] = v.strip().strip('"').strip("'")
+
+GROQ_KEY = os.environ.get("GROQ_KEY", "")
 if not GROQ_KEY:
-    raise RuntimeError(
-        "Missing GROQ_KEY environment variable. "
-        "Set GROQ_KEY in your environment or create a root .env file."
-    )
+    print("⚠️ WARNING: GROQ_KEY environment variable is empty. Please set it in a .env file or environment variable.")
+
 client = Groq(api_key=GROQ_KEY)
+
 
 def chatbot_response(user_message):
     try:
